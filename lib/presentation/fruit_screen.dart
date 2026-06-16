@@ -30,11 +30,16 @@ class _FruitScreenState extends State<FruitScreen> {
 
   @override
   void dispose() {
+<<<<<<< HEAD
+=======
+    _wsService.dispose();
+>>>>>>> e0cfaf59fa6bbfcf7c9c621d6c000aadb2c38015
     _nameController.dispose();
     _priceController.dispose();
     super.dispose();
   }
 
+<<<<<<< HEAD
   void _showNotification(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -45,6 +50,8 @@ class _FruitScreenState extends State<FruitScreen> {
     );
   }
 
+=======
+>>>>>>> e0cfaf59fa6bbfcf7c9c621d6c000aadb2c38015
   Future<void> _fetchFruits() async {
     try {
       final response = await http.get(
@@ -57,7 +64,11 @@ class _FruitScreenState extends State<FruitScreen> {
         });
       }
     } catch (e) {
+<<<<<<< HEAD
       debugPrint("Error: $e");
+=======
+      debugPrint("Error Fetch: $e");
+>>>>>>> e0cfaf59fa6bbfcf7c9c621d6c000aadb2c38015
       if (mounted) setState(() => _isLoading = false);
     }
   }
@@ -68,6 +79,7 @@ class _FruitScreenState extends State<FruitScreen> {
       body: {'id': id.toString()},
     );
     _wsService.channel?.sink.add("REFRESH");
+<<<<<<< HEAD
     _showNotification("Data berhasil dihapus!");
   }
 
@@ -75,6 +87,58 @@ class _FruitScreenState extends State<FruitScreen> {
   void _showEditFruitDialog(Map fruit) {
     _nameController.text = fruit['nama_buah'].toString();
     _priceController.text = fruit['harga'].toString();
+=======
+  }
+
+  // DIALOG TAMBAH
+  void _showAddFruitDialog() {
+    _nameController.clear();
+    _priceController.clear();
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Tambah Buah"),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: _nameController,
+              decoration: const InputDecoration(labelText: "Nama Buah"),
+            ),
+            TextField(
+              controller: _priceController,
+              decoration: const InputDecoration(labelText: "Harga"),
+              keyboardType: TextInputType.number,
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("Batal"),
+          ),
+          ElevatedButton(
+            onPressed: () async {
+              await ApiService.addFruit(
+                _nameController.text,
+                _priceController.text,
+              );
+              _wsService.channel?.sink.add("REFRESH");
+              if (mounted) Navigator.pop(context);
+            },
+            child: const Text("Simpan"),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // DIALOG EDIT
+  void _showEditFruitDialog(Map fruit) {
+    _nameController.text = fruit['nama_buah'].toString();
+    _priceController.text = fruit['harga'].toString();
+
+>>>>>>> e0cfaf59fa6bbfcf7c9c621d6c000aadb2c38015
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -109,7 +173,10 @@ class _FruitScreenState extends State<FruitScreen> {
                 },
               );
               _wsService.channel?.sink.add("REFRESH");
+<<<<<<< HEAD
               _showNotification("Data berhasil diupdate!");
+=======
+>>>>>>> e0cfaf59fa6bbfcf7c9c621d6c000aadb2c38015
               if (mounted) Navigator.pop(context);
             },
             child: const Text("Update"),
@@ -119,6 +186,7 @@ class _FruitScreenState extends State<FruitScreen> {
     );
   }
 
+<<<<<<< HEAD
   void _showAddFruitDialog() {
     _nameController.clear();
     _priceController.clear();
@@ -162,6 +230,8 @@ class _FruitScreenState extends State<FruitScreen> {
     );
   }
 
+=======
+>>>>>>> e0cfaf59fa6bbfcf7c9c621d6c000aadb2c38015
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -178,12 +248,18 @@ class _FruitScreenState extends State<FruitScreen> {
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
+<<<<<<< HEAD
                       // Tombol Edit
+=======
+>>>>>>> e0cfaf59fa6bbfcf7c9c621d6c000aadb2c38015
                       IconButton(
                         icon: const Icon(Icons.edit, color: Colors.blue),
                         onPressed: () => _showEditFruitDialog(fruit),
                       ),
+<<<<<<< HEAD
                       // Tombol Hapus
+=======
+>>>>>>> e0cfaf59fa6bbfcf7c9c621d6c000aadb2c38015
                       IconButton(
                         icon: const Icon(Icons.delete, color: Colors.red),
                         onPressed: () => _deleteFruit(fruit['id']),
